@@ -1,0 +1,88 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import worker, { makeSession } from "../src/index.js";
+
+const env = {
+  ORIGIN: "https://cyborgshadow.com", ALLOWED_GITHUB_ID: "4975019", GITHUB_CLIENT_ID: "cid",
+  GITHUB_CLIENT_SECRET: "csecret", SESSION_SECRET: "s".repeat(40), DATA_REPO: "CyborgShadow/brain-data", DATA_TOKEN: "tok",
+  ASSETS: { fetch: async (req) => new Response("asset:" + new URL(req.url).pathname, { headers: { "Content-Type": "text/html" } }) },
+};
+const req = (path, cookie) => new Request("https://cyborgshadow.com" + path, { headers: cookie ? { Cookie: cookie } : {} });
+let ghUserId = 4975019;
+globalThis.fetch = async (url, init) => {
+  url = String(url);
+  if (url === "https://github.com/login/oauth/access_token") { const b = JSON.parse(init.body); return Response.json(b.code === "good" ? { access_token: "t" } : { error: "bad" }); }
+  if (url === "https://api.github.com/user") return Response.json({ id: ghUserId, login: "x" });
+  if (url.endsWith("/contents/state.json")) return new Response(JSON.stringify({ agents: [{ id: "a" }], events: [] }));
+  if (url.endsWith("/contents/projects")) return Response.json([{ type: "file", name: "shidoku.json" }]);
+  if (url.endsWith("/contents/projects/shidoku.json")) return new Response(JSON.stringify({ project: "shidoku", agents: [{ id: "b" }] }));
+  throw new Error("unexpected fetch " + url);
+};
+const setCookies = (r) => r.headers.getSetCookie();
+
+test("anonymous gets the sign-in page, not the brain", async () => {
+  for (const p of ["/admin", "/admin/", "/admin/index.html", "/admin/brain.js", "/admin/img/pilot.jpg"]) {
+    const r = await worker.fetch(req(p), env);
+    assert.equal(r.status, 401, p);
+    assert.match(await r.text(), /Sign in with GitHub/);
+  }
+  const api = await worker.fetch(req("/admin/api/state"), env);
+  assert.equal(api.status, 401);
+});
+
+test("non-admin paths on the route 404", async () => {
+  assert.equal((await worker.fetch(req("/administrator"), env)).status, 404);
+});
+
+test("login redirects to GitHub with state cookie", async () => {
+  const r = await worker.fetch(req("/admin/login"), env);
+  assert.equal(r.status, 302);
+  const loc = new URL(r.headers.get("Location"));
+  assert.equal(loc.host, "github.com");
+  assert.equal(loc.searchParams.get("redirect_uri"), "https://cyborgshadow.com/admin/callback");
+  assert.match(setCookies(r)[0], /^cs_admin_oauth=.+HttpOnly; Secure; SameSite=Lax/);
+});
+
+async function login(code = "good") {
+  const r = await worker.fetch(req("/admin/login"), env);
+  const state = new URL(r.headers.get("Location")).searchParams.get("state");
+  return worker.fetch(req(`/admin/callback?code=${code}&state=${state}`, `cs_admin_oauth=${state}`), env);
+}
+
+test("callback rejects a mismatched state", async () => {
+  const r = await worker.fetch(req("/admin/callback?code=good&state=abc", "cs_admin_oauth=xyz"), env);
+  assert.equal(r.status, 401);
+  assert.equal(setCookies(r).some((c) => c.startsWith("cs_admin=")), false);
+});
+
+test("callback rejects other GitHub users", async () => {
+  ghUserId = 1;
+  const r = await login();
+  ghUserId = 4975019;
+  assert.equal(r.status, 403);
+  assert.equal(setCookies(r).some((c) => c.startsWith("cs_admin=")), false);
+});
+
+test("the allowed user gets a session and can load the brain and data", async () => {
+  const r = await login();
+  assert.equal(r.status, 302);
+  const sess = setCookies(r).find((c) => c.startsWith("cs_admin=")).split(";")[0];
+  const page = await worker.fetch(req("/admin/", sess), env);
+  assert.equal(page.status, 200);
+  assert.equal(await page.text(), "asset:/admin/");
+  assert.match(page.headers.get("Content-Security-Policy"), /frame-ancestors 'none'/);
+  const api = await worker.fetch(req("/admin/api/state", sess), env);
+  const j = await api.json();
+  assert.equal(j.base.agents[0].id, "a");
+  assert.equal(j.projects[0].project, "shidoku");
+});
+
+test("forged, expired or wrong-user sessions are refused", async () => {
+  const good = await makeSession(env, 4975019);
+  const [body] = good.split(".");
+  const tampered = Buffer.from(JSON.stringify({ uid: 4975019, exp: Date.now() + 1e9 })).toString("base64url");
+  for (const c of [`${tampered}.${good.split(".")[1]}`, await makeSession(env, 4975019, Date.now() - 8 * 864e5), await makeSession(env, 123), `${body}.`]) {
+    assert.equal((await worker.fetch(req("/admin/", "cs_admin=" + c), env)).status, 401);
+  }
+  assert.equal((await worker.fetch(req("/admin/", "cs_admin=" + good), { ...env, SESSION_SECRET: "other".repeat(8) })).status, 401);
+});
