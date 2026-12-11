@@ -67,7 +67,7 @@ section{padding:70px 0}
 .kicker{display:inline-block;background:var(--ink);color:var(--sun);font-weight:800;font-size:15px;letter-spacing:.06em;text-transform:uppercase;padding:4px 12px;border-radius:999px;margin-bottom:12px}
 
 /* games */
-.games{display:grid;grid-template-columns:1fr;gap:24px;margin-top:24px;max-width:760px}
+.games{display:grid;grid-template-columns:1.4fr 1fr;gap:24px;margin-top:24px;align-items:start}
 .card{background:var(--cream);border:4px solid var(--ink);border-radius:28px;box-shadow:0 10px 0 var(--ink);padding:28px;position:relative}
 .game .faces{display:flex;flex-wrap:wrap;margin:4px 0 14px}
 .game .faces svg{width:62px;height:62px;margin-right:-12px;transition:transform .2s}
@@ -80,16 +80,16 @@ section{padding:70px 0}
 .dot{width:14px;height:14px;border-radius:50%;flex:none;border:2px solid var(--ink)}
 .dot.on{background:#5ad65a}.dot.soon{background:var(--sun)}
 .row{display:flex;flex-wrap:wrap;gap:12px}
-.soon-head{margin:56px 0 18px;font-size:30px}
-.soon-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:22px}
-.tease{padding:22px 20px 20px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;transition:transform .2s}
-.tease:hover{transform:translateY(-4px) rotate(-1deg)}
-.tease h3{font-size:23px;margin:4px 0 0}
-.tease p{font-size:16px;margin:0 0 8px;flex:1}
-.soon-art{width:84px;height:84px;border-radius:50%;padding:6px;border:3px solid var(--ink);animation:bob 3s ease-in-out infinite}
-.s-corgi .soon-art{background:#ff9cc6}.s-hamster .soon-art{background:#ffe45c;animation-delay:-.6s}.s-otter .soon-art{background:#6fded1;animation-delay:-1.2s}.s-bunny .soon-art{background:#8fd0ff;animation-delay:-1.8s}.s-mochi .soon-art{background:#d4a3ff;padding:0;animation-delay:-2.4s}
-.soon-tag{font-weight:800;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:#7a5a8e}
-.soon-badge{background:var(--ink);color:var(--sun);font:600 15px Fredoka,sans-serif;padding:4px 12px;border-radius:999px}
+.lab{background:var(--violet);color:#fff;padding:26px 22px 18px}
+.lab h3{margin:0 0 12px}
+.lab .sticker{background:var(--sun);color:var(--ink)}
+.lab-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.lab-list li{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.12);border-radius:16px;padding:6px 12px 6px 6px}
+.lab-list svg{width:46px;height:46px;flex:none;border-radius:50%;border:2.5px solid var(--ink);padding:3px}
+.lab-list span{display:block;line-height:1.2}
+.lab-list b{display:block;font:600 18px Fredoka,sans-serif}
+.lab-list small{font-size:14px;font-weight:700;color:#efe2ff}
+.s-corgi svg{background:#ff9cc6}.s-hamster svg{background:#ffe45c}.s-otter svg{background:#6fded1}.s-bunny svg{background:#8fd0ff}.s-mochi svg{background:#d4a3ff;padding:0}
 .sticker{position:absolute;top:-18px;right:20px;background:var(--pink);color:#fff;font:700 16px Fredoka,sans-serif;padding:6px 14px;border-radius:12px;border:3px solid var(--ink);transform:rotate(5deg)}
 
 /* mini puzzle */
