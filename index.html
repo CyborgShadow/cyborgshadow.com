@@ -4,23 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CyborgShadow · cozy, colorful, ad-free games</title>
-<meta name="description" content="CyborgShadow makes cozy, colorful little games with no ads and no tracking. Play Shidoku: Shiba Puzzle, a shiba inu logic puzzle, free on the web.">
+<meta name="description" content="CyborgShadow makes cozy, colorful little games with no ads and no tracking. Play Shidoku: Shiba Puzzle, Pawprint Paths, Snack Stack, Bunny Bridges and Mochi Merge free on the web.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests; require-trusted-types-for 'script'; trusted-types shiba-art">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#1c0f33">
 <meta property="og:title" content="CyborgShadow">
-<meta property="og:description" content="Cozy, colorful little games. No ads, no tracking, plenty of shibas.">
+<meta property="og:description" content="Cozy, colorful little puzzle games with shibas, a corgi, a hamster, bunnies and an otter. No ads, no tracking.">
 <meta property="og:url" content="https://cyborgshadow.com/">
 <meta property="og:image" content="https://cyborgshadow.com/og.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preload" href="fonts/fredoka-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=20261211c">
 </head>
 <body>
 <svg id="defs" class="defs" width="0" height="0" aria-hidden="true">
 <symbol id="paw" viewBox="0 0 100 100"><g fill="#2a1442"><ellipse cx="50" cy="66" rx="22" ry="18"/><ellipse cx="22" cy="42" rx="9" ry="12"/><ellipse cx="40" cy="26" rx="9" ry="12"/><ellipse cx="60" cy="26" rx="9" ry="12"/><ellipse cx="78" cy="42" rx="9" ry="12"/></g></symbol>
 <symbol id="gift" viewBox="0 0 100 100"><rect x="14" y="40" width="72" height="52" rx="8" fill="#ffc93c" stroke="#2a1442" stroke-width="5"/><rect x="8" y="28" width="84" height="18" rx="6" fill="#ff3d7f" stroke="#2a1442" stroke-width="5"/><path d="M50 28 V92" stroke="#2a1442" stroke-width="5"/><path d="M50 28 C38 6 18 14 30 26 M50 28 C62 6 82 14 70 26" fill="none" stroke="#2a1442" stroke-width="5" stroke-linecap="round"/><circle cx="50" cy="66" r="9" fill="#22e6ff" stroke="#2a1442" stroke-width="4"/></symbol>
+<symbol id="corgi" viewBox="0 0 100 100"><g><path d="M22 46 L18 10 L46 30Z M78 46 L82 10 L54 30Z" fill="#f29b38" stroke="#2a1442" stroke-width="3" stroke-linejoin="round"/><path d="M26 36 L24 18 L40 30Z M74 36 L76 18 L60 30Z" fill="#ffc2b0"/><ellipse cx="50" cy="58" rx="34" ry="28" fill="#f29b38" stroke="#2a1442" stroke-width="3"/><path d="M50 32 Q42 50 30 66 Q50 88 70 66 Q58 50 50 32Z" fill="#fff8ee"/><circle cx="38" cy="52" r="4" fill="#2a1442"/><circle cx="62" cy="52" r="4" fill="#2a1442"/><ellipse cx="50" cy="64" rx="5" ry="3.5" fill="#2a1442"/><path d="M46 74 Q50 82 54 74Z" fill="#ff6f8e"/></g></symbol>
+<symbol id="hamster" viewBox="0 0 100 100"><g><circle cx="27" cy="28" r="10" fill="#e9b07a" stroke="#2a1442" stroke-width="3"/><circle cx="73" cy="28" r="10" fill="#e9b07a" stroke="#2a1442" stroke-width="3"/><circle cx="27" cy="28" r="5" fill="#ffb4c0"/><circle cx="73" cy="28" r="5" fill="#ffb4c0"/><ellipse cx="50" cy="56" rx="38" ry="34" fill="#e9b07a" stroke="#2a1442" stroke-width="3"/><ellipse cx="50" cy="66" rx="26" ry="20" fill="#fff4e3"/><circle cx="38" cy="50" r="4" fill="#2a1442"/><circle cx="62" cy="50" r="4" fill="#2a1442"/><ellipse cx="50" cy="60" rx="3.5" ry="2.5" fill="#ff6f8e"/><ellipse cx="24" cy="66" rx="8" ry="6" fill="#ffb4c0" opacity=".8"/><ellipse cx="76" cy="66" rx="8" ry="6" fill="#ffb4c0" opacity=".8"/><path d="M44 78 L50 70 L56 78Z" fill="#ffd23f" stroke="#2a1442" stroke-width="2" stroke-linejoin="round"/></g></symbol>
+<symbol id="otter" viewBox="0 0 100 100"><g><circle cx="24" cy="34" r="8" fill="#8a5a3c" stroke="#2a1442" stroke-width="3"/><circle cx="76" cy="34" r="8" fill="#8a5a3c" stroke="#2a1442" stroke-width="3"/><ellipse cx="50" cy="54" rx="36" ry="32" fill="#8a5a3c" stroke="#2a1442" stroke-width="3"/><ellipse cx="50" cy="66" rx="22" ry="16" fill="#f3dcc0"/><circle cx="37" cy="48" r="4.5" fill="#2a1442"/><circle cx="63" cy="48" r="4.5" fill="#2a1442"/><ellipse cx="50" cy="60" rx="7" ry="4.5" fill="#2a1442"/><path d="M30 66 H16 M30 71 H18 M70 66 H84 M70 71 H82" stroke="#2a1442" stroke-width="2" stroke-linecap="round"/><path d="M45 72 Q50 77 55 72" stroke="#2a1442" stroke-width="2.4" fill="none" stroke-linecap="round"/></g></symbol>
+<symbol id="bunny" viewBox="0 0 100 100"><g><path d="M34 46 C22 30 24 4 34 4 C44 4 44 30 42 46Z M66 46 C78 30 76 4 66 4 C56 4 56 30 58 46Z" fill="#fffaf2" stroke="#2a1442" stroke-width="3"/><path d="M36 40 C30 28 31 12 34 11 C38 12 39 28 39 40Z M64 40 C70 28 69 12 66 11 C62 12 61 28 61 40Z" fill="#ffb4c0"/><ellipse cx="50" cy="64" rx="32" ry="27" fill="#fffaf2" stroke="#2a1442" stroke-width="3"/><circle cx="39" cy="60" r="4" fill="#2a1442"/><circle cx="61" cy="60" r="4" fill="#2a1442"/><path d="M46 68 L50 72 L54 68Z" fill="#ff6f8e"/><path d="M50 72 V77 M50 77 Q45 81 42 78 M50 77 Q55 81 58 78" stroke="#2a1442" stroke-width="2" fill="none" stroke-linecap="round"/><ellipse cx="30" cy="72" rx="6" ry="4" fill="#ffb4c0" opacity=".7"/><ellipse cx="70" cy="72" rx="6" ry="4" fill="#ffb4c0" opacity=".7"/></g></symbol>
 </svg>
 
 <nav aria-label="Main">
@@ -38,11 +42,12 @@
   <div class="wrap">
     <div>
       <h1>Hi! I make <span class="c">cozy</span>, <span class="p">colorful</span> little <span class="s">games</span>.</h1>
-      <p class="lede">I'm Brandon, a.k.a. CyborgShadow. My games have no ads, no tracking, and no nonsense. Just bright puzzles, gentle music, and a suspicious number of shiba inu.</p>
+      <p class="lede">I'm Brandon, a.k.a. CyborgShadow. My puzzle games star shibas, a corgi, a hamster, bunnies and an otter. No ads, no tracking, no nonsense.</p>
       <div class="ctas">
-        <a class="btn hot" href="https://cyborgshadow.github.io/shidoku/">Play Shidoku free</a>
+        <a class="btn hot" href="#games">Pick a game</a>
         <a class="btn cy" href="#play">Try a mini puzzle</a>
       </div>
+      <ul class="cast" aria-label="Meet the cast"><li><a class="c-shidoku" href="#g-shidoku" aria-label="Shidoku"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#sh3"/></svg></a></li><li><a class="c-pawprint" href="#g-pawprint" aria-label="Pawprint Paths"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#corgi"/></svg></a></li><li><a class="c-snack" href="#g-snack" aria-label="Snack Stack"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#hamster"/></svg></a></li><li><a class="c-bunny" href="#g-bunny" aria-label="Bunny Bridges"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#bunny"/></svg></a></li><li><a class="c-mochi" href="#g-mochi" aria-label="Mochi Merge"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#sh1"/></svg></a></li><li><a class="c-otter" href="#g-otter" aria-label="Otter Flow"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#otter"/></svg></a></li></ul>
     </div>
     <div class="mascot">
       <div class="halo"></div>
@@ -57,34 +62,51 @@
 <section id="games">
   <div class="wrap">
     <span class="kicker">The games</span>
-    <h2>Fresh out of the toy box</h2>
+    <h2>Six tiny worlds, zero ads</h2>
+    <p class="sub">Every game is free to play right in your browser. No sign-ups, no trackers, just pick a critter and go.</p>
     <div class="games">
-      <article class="card game">
-        <span class="sticker">Free on the web!</span>
-        <div class="faces" id="faces" aria-hidden="true"></div>
+      <article class="card game g-shidoku" id="g-shidoku">
+        <div class="stage"><div class="faces" id="faces" aria-hidden="true"></div><span class="genre">Logic puzzle</span></div>
         <h3>Shidoku: Shiba Puzzle</h3>
-        <p>A cozy logic puzzle with shibas. Put one shiba in every row, every column and every color patch, and never let two shibas touch, not even diagonally. Every board is freshly generated and can be solved by logic alone. No guessing, ever.</p>
-        <ul class="tags"><li>Endless puzzles</li><li>Daily challenge</li><li>Lo-fi music</li><li>Works offline</li><li>5×5 to 9×9</li><li>Zero ads</li></ul>
-        <ul class="status">
-          <li><span class="dot on"></span>Play now in any browser, free</li>
-          <li><span class="dot soon"></span>Coming to iPhone, Android and Steam for $0.99</li>
-        </ul>
-        <div class="row">
-          <a class="btn hot" href="https://cyborgshadow.github.io/shidoku/">Play Shidoku</a>
-          <a class="btn" href="#play">Try a mini one here</a>
-        </div>
+        <p>One shiba per row, column and color patch, and no two shibas may touch. Fresh boards forever, solvable by logic alone.</p>
+        <ul class="tags"><li>Daily challenge</li><li>Works offline</li></ul>
+        <div class="foot"><a class="btn hot" href="https://cyborgshadow.github.io/shidoku/">Play Shidoku</a><small>Free on the web. Phone and Steam soon.</small></div>
       </article>
-      <aside class="card lab" aria-labelledby="lab-h">
-        <span class="sticker">Coming soon</span>
-        <h3 id="lab-h">Next from the lab</h3>
-        <ul class="lab-list">
-          <li class="s-corgi"><svg viewBox="0 0 100 100" aria-hidden="true"><g><path d="M22 46 L18 10 L46 30Z M78 46 L82 10 L54 30Z" fill="#f29b38" stroke="#2a1442" stroke-width="3" stroke-linejoin="round"/><path d="M26 36 L24 18 L40 30Z M74 36 L76 18 L60 30Z" fill="#ffc2b0"/><ellipse cx="50" cy="58" rx="34" ry="28" fill="#f29b38" stroke="#2a1442" stroke-width="3"/><path d="M50 32 Q42 50 30 66 Q50 88 70 66 Q58 50 50 32Z" fill="#fff8ee"/><circle cx="38" cy="52" r="4" fill="#2a1442"/><circle cx="62" cy="52" r="4" fill="#2a1442"/><ellipse cx="50" cy="64" rx="5" ry="3.5" fill="#2a1442"/><path d="M46 74 Q50 82 54 74Z" fill="#ff6f8e"/></g></svg><span><b>Pawprint Paths</b><small>One-line puzzle</small></span></li>
-          <li class="s-hamster"><svg viewBox="0 0 100 100" aria-hidden="true"><g><circle cx="27" cy="28" r="10" fill="#e9b07a" stroke="#2a1442" stroke-width="3"/><circle cx="73" cy="28" r="10" fill="#e9b07a" stroke="#2a1442" stroke-width="3"/><circle cx="27" cy="28" r="5" fill="#ffb4c0"/><circle cx="73" cy="28" r="5" fill="#ffb4c0"/><ellipse cx="50" cy="56" rx="38" ry="34" fill="#e9b07a" stroke="#2a1442" stroke-width="3"/><ellipse cx="50" cy="66" rx="26" ry="20" fill="#fff4e3"/><circle cx="38" cy="50" r="4" fill="#2a1442"/><circle cx="62" cy="50" r="4" fill="#2a1442"/><ellipse cx="50" cy="60" rx="3.5" ry="2.5" fill="#ff6f8e"/><ellipse cx="24" cy="66" rx="8" ry="6" fill="#ffb4c0" opacity=".8"/><ellipse cx="76" cy="66" rx="8" ry="6" fill="#ffb4c0" opacity=".8"/><path d="M44 78 L50 70 L56 78Z" fill="#ffd23f" stroke="#2a1442" stroke-width="2" stroke-linejoin="round"/></g></svg><span><b>Snack Stack</b><small>Sliding blocks</small></span></li>
-          <li class="s-otter"><svg viewBox="0 0 100 100" aria-hidden="true"><g><circle cx="24" cy="34" r="8" fill="#8a5a3c" stroke="#2a1442" stroke-width="3"/><circle cx="76" cy="34" r="8" fill="#8a5a3c" stroke="#2a1442" stroke-width="3"/><ellipse cx="50" cy="54" rx="36" ry="32" fill="#8a5a3c" stroke="#2a1442" stroke-width="3"/><ellipse cx="50" cy="66" rx="22" ry="16" fill="#f3dcc0"/><circle cx="37" cy="48" r="4.5" fill="#2a1442"/><circle cx="63" cy="48" r="4.5" fill="#2a1442"/><ellipse cx="50" cy="60" rx="7" ry="4.5" fill="#2a1442"/><path d="M30 66 H16 M30 71 H18 M70 66 H84 M70 71 H82" stroke="#2a1442" stroke-width="2" stroke-linecap="round"/><path d="M45 72 Q50 77 55 72" stroke="#2a1442" stroke-width="2.4" fill="none" stroke-linecap="round"/></g></svg><span><b>Otter Flow</b><small>Connect & fill</small></span></li>
-          <li class="s-bunny"><svg viewBox="0 0 100 100" aria-hidden="true"><g><path d="M34 46 C22 30 24 4 34 4 C44 4 44 30 42 46Z M66 46 C78 30 76 4 66 4 C56 4 56 30 58 46Z" fill="#fffaf2" stroke="#2a1442" stroke-width="3"/><path d="M36 40 C30 28 31 12 34 11 C38 12 39 28 39 40Z M64 40 C70 28 69 12 66 11 C62 12 61 28 61 40Z" fill="#ffb4c0"/><ellipse cx="50" cy="64" rx="32" ry="27" fill="#fffaf2" stroke="#2a1442" stroke-width="3"/><circle cx="39" cy="60" r="4" fill="#2a1442"/><circle cx="61" cy="60" r="4" fill="#2a1442"/><path d="M46 68 L50 72 L54 68Z" fill="#ff6f8e"/><path d="M50 72 V77 M50 77 Q45 81 42 78 M50 77 Q55 81 58 78" stroke="#2a1442" stroke-width="2" fill="none" stroke-linecap="round"/><ellipse cx="30" cy="72" rx="6" ry="4" fill="#ffb4c0" opacity=".7"/><ellipse cx="70" cy="72" rx="6" ry="4" fill="#ffb4c0" opacity=".7"/></g></svg><span><b>Bunny Bridges</b><small>Bridge logic</small></span></li>
-          <li class="s-mochi"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#sh1"/></svg><span><b>Mochi Merge</b><small>Cozy merging</small></span></li>
-        </ul>
-      </aside>
+      <article class="card game g-pawprint" id="g-pawprint">
+        <div class="stage"><svg class="hero-art" viewBox="0 0 100 100" aria-hidden="true"><use href="#corgi"/></svg><span class="genre">One-line puzzle</span></div>
+        <h3>Pawprint Paths</h3>
+        <p>Walk your corgi across the park, visit every tile exactly once, and finish the stroll on the cozy bed.</p>
+        <ul class="tags"><li>Corgi walks</li></ul>
+        <div class="foot"><a class="btn hot" href="https://cyborgshadow.github.io/pawprint-paths/">Play Pawprint Paths</a><small>Free in your browser.</small></div>
+      </article>
+      <article class="card game g-snack" id="g-snack">
+        <div class="stage"><svg class="hero-art" viewBox="0 0 100 100" aria-hidden="true"><use href="#hamster"/></svg><span class="genre">Sliding blocks</span></div>
+        <h3>Snack Stack</h3>
+        <p>Slide the snacks out of the way so Peanut the hamster can reach the sunflower seed.</p>
+        <ul class="tags"><li>Hamster snacks</li></ul>
+        <div class="foot"><a class="btn hot" href="https://cyborgshadow.github.io/snack-stack/">Play Snack Stack</a><small>Free in your browser.</small></div>
+      </article>
+      <article class="card game g-bunny" id="g-bunny">
+        <div class="stage"><svg class="hero-art" viewBox="0 0 100 100" aria-hidden="true"><use href="#bunny"/></svg><span class="genre">Bridge logic</span></div>
+        <h3>Bunny Bridges</h3>
+        <p>Link every burrow with bridges so each one gets its number and all the bunnies can visit each other.</p>
+        <ul class="tags"><li>Bunny logic</li></ul>
+        <div class="foot"><a class="btn hot" href="https://cyborgshadow.github.io/bunny-bridges/">Play Bunny Bridges</a><small>Free in your browser.</small></div>
+      </article>
+      <article class="card game g-mochi" id="g-mochi">
+        <div class="stage"><div class="merge" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#sh1"/></svg><b>+</b><svg viewBox="0 0 100 100"><use href="#sh1"/></svg><b>=</b><svg class="big" viewBox="0 0 100 100"><use href="#sh1"/></svg></div><span class="genre">Cozy merging</span></div>
+        <h3>Mochi Merge</h3>
+        <p>Slide the pups together and watch them grow bigger and fluffier. Easy to start, hard to put down.</p>
+        <ul class="tags"><li>Fluffy pups</li></ul>
+        <div class="foot"><a class="btn hot" href="https://cyborgshadow.github.io/mochi-merge/">Play Mochi Merge</a><small>Free in your browser.</small></div>
+      </article>
+      <article class="card game g-otter" id="g-otter">
+        <div class="stage"><svg class="hero-art" viewBox="0 0 100 100" aria-hidden="true"><use href="#otter"/></svg><span class="genre">Connect &amp; fill</span></div>
+        <h3>Otter Flow</h3>
+        <p>Connect the pond and fill every space so the otters can float home. Paddling in very soon.</p>
+        <ul class="tags"><li>Otter pond</li></ul>
+        <div class="foot"><span class="btn soon" aria-disabled="true">Coming soon</span><small>Almost ready.</small></div>
+      </article>
     </div>
   </div>
 </section>
@@ -119,11 +141,11 @@
     <div>
       <span class="kicker">About me</span>
       <h2>Hi, I'm Brandon.</h2>
-      <p>I build small, cheerful games under the name CyborgShadow. Shidoku started because a puzzle game my family loved was buried under ads, so I made our own: same brain-tickling fun, more shibas, zero interruptions.</p>
+      <p>I build small, cheerful games under the name CyborgShadow. It all started with Shidoku, because a puzzle game my family loved was buried under ads, so I made our own: same brain-tickling fun, more shibas, zero interruptions. Then the corgi, the hamster, the bunnies and the otter wanted games too.</p>
       <p>My rules for every game are simple: it should be bright, it should be fair, and it should never sell you out. No ads, no tracking, no accounts. Your progress stays on your device.</p>
       <div class="facts">
         <div class="fact"><b>0</b>ads, trackers or cookies</div>
-        <div class="fact"><b>9</b>shibas, all with names</div>
+        <div class="fact"><b>6</b>games and counting</div>
         <div class="fact"><b>∞</b>freshly generated puzzles</div>
       </div>
     </div>
@@ -146,8 +168,8 @@
   </div>
 </footer>
 
-<script src="shibas.js"></script>
-<script src="engine.js"></script>
-<script src="site.js"></script>
+<script src="shibas.js?v=20261211c"></script>
+<script src="engine.js?v=20261211c"></script>
+<script src="site.js?v=20261211c"></script>
 </body>
 </html>
