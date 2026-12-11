@@ -24,5 +24,5 @@ GITHUB_CLIENT_ID = "Ov23lia0zJ5POSoP1miu"
 # Secrets, set once in the Cloudflare dashboard (Worker > Settings > Variables and Secrets)
 # or with `npx wrangler secret put NAME`:
 #   GITHUB_CLIENT_SECRET  the OAuth app's client secret
-#   SESSION_SECRET        32+ random bytes; rotate it to sign out everywhere
+#   SESSION_SECRET        optional, 32+ random bytes; defaults to a key derived from GITHUB_CLIENT_SECRET
 #   DATA_TOKEN            fine-grained PAT, read-only Contents on CyborgShadow/brain-data

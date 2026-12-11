@@ -5,7 +5,9 @@
 // anyone without a valid signed session. Sign-in is GitHub OAuth; after GitHub
 // says who you are, the numeric user id must equal ALLOWED_GITHUB_ID.
 //
-// Secrets (wrangler secret put / dashboard): GITHUB_CLIENT_SECRET, SESSION_SECRET, DATA_TOKEN
+// Secrets (wrangler secret put / dashboard): GITHUB_CLIENT_SECRET, DATA_TOKEN, optional SESSION_SECRET
+// (without SESSION_SECRET, sessions are signed with a key derived from GITHUB_CLIENT_SECRET,
+// so regenerating the OAuth client secret signs everyone out)
 // Vars (wrangler.toml): GITHUB_CLIENT_ID, ALLOWED_GITHUB_ID, DATA_REPO, ORIGIN
 
 const SESSION_COOKIE = "cs_admin";
@@ -42,18 +44,22 @@ function readCookie(request, name) {
 const cookie = (name, value, maxAge) =>
   `${name}=${value}; Path=/admin; Max-Age=${maxAge}; HttpOnly; Secure; SameSite=Lax`;
 
-// Session = base64url(JSON {uid, exp}) + "." + HMAC. Rotating SESSION_SECRET signs everyone out.
+// Session = base64url(JSON {uid, exp}) + "." + HMAC. Rotating the signing key signs everyone out.
+const sessionKey = (env) =>
+  env.SESSION_SECRET || (env.GITHUB_CLIENT_SECRET ? `session-key:v1:${env.GITHUB_CLIENT_SECRET}` : null);
+
 export async function makeSession(env, uid, now = Date.now()) {
   const body = b64url(enc.encode(JSON.stringify({ uid, exp: now + SESSION_DAYS * 864e5 })));
-  return `${body}.${await hmac(env.SESSION_SECRET, body)}`;
+  return `${body}.${await hmac(sessionKey(env), body)}`;
 }
 
 export async function readSession(env, request, now = Date.now()) {
-  if (!env.SESSION_SECRET || !env.ALLOWED_GITHUB_ID) return null;
+  const key = sessionKey(env);
+  if (!key || !env.ALLOWED_GITHUB_ID) return null;
   const raw = readCookie(request, SESSION_COOKIE);
   if (!raw) return null;
   const [body, sig] = raw.split(".");
-  if (!body || !sig || !safeEqual(sig, await hmac(env.SESSION_SECRET, body))) return null;
+  if (!body || !sig || !safeEqual(sig, await hmac(key, body))) return null;
   try {
     const s = JSON.parse(new TextDecoder().decode(fromB64url(body)));
     if (typeof s.exp !== "number" || s.exp < now) return null;
@@ -72,6 +78,8 @@ function secure(response, { html = false } = {}) {
   h.set("X-Frame-Options", "DENY");
   h.set("Referrer-Policy", "no-referrer");
   h.set("X-Robots-Tag", "noindex, nofollow");
+  h.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
+  h.set("Permissions-Policy", "camera=(), microphone=(), geolocation=(), payment=(), usb=()");
   h.set(
     "Content-Security-Policy",
     [

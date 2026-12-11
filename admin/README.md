@@ -4,7 +4,7 @@
 
 - **Who gets in:** anyone can press "Sign in with GitHub", but the Worker only issues a session when GitHub reports user id `4975019` (CyborgShadow). The id is checked, not the login name, because logins can be renamed.
 - **Server-side:** `run_worker_first` means the page, its script, its art and its data all go through the session check. Without a valid session you only get the sign-in screen (and its two pictures). `/admin/api/state` answers 401.
-- **Session:** an HMAC-signed cookie (`cs_admin`, HttpOnly, Secure, SameSite=Lax, path `/admin`) that lasts 7 days. Rotating `SESSION_SECRET` signs out every browser. The OAuth `state` is checked against a short-lived cookie, so sign-in links can't be forged. The GitHub token is used once to read who you are and is not stored.
+- **Session:** an HMAC-signed cookie (`cs_admin`, HttpOnly, Secure, SameSite=Lax, path `/admin`) that lasts 7 days. Rotating `SESSION_SECRET` (or, if unset, the OAuth client secret) signs out every browser. The OAuth `state` is checked against a short-lived cookie, so sign-in links can't be forged. The GitHub token is used once to read who you are and is not stored.
 - **Data:** the brain's live data does **not** live in this public repo. The Worker reads it from the private repo `CyborgShadow/brain-data`: `state.json` plus one `projects/<project>.json` per project, cached for 20 seconds. The page polls every 30 seconds.
 
 The page (`public/admin/`) is the retro brain dashboard: Switt's art from `twitch_brandon_final_Files` only. Because this repo is public, the page's code and art are readable on GitHub. Only the data is private.
@@ -19,11 +19,12 @@ The page (`public/admin/`) is the retro brain dashboard: Switt's art from `twitc
 3. **Read-only token for the data.** https://github.com/settings/personal-access-tokens/new: fine-grained, *Only select repositories* → `brain-data`, *Repository permissions* → **Contents: Read-only**. Nothing else.
 4. **Cloudflare Worker.** Dashboard → Workers & Pages → Create → *Import a repository* → `CyborgShadow/cyborgshadow.com`.
    - Root directory: `admin`; build command: empty; deploy command: `npx wrangler deploy`.
-   - After the first deploy: Worker → Settings → Variables and Secrets, add three **Secrets**:
+   - After the first deploy: Worker → Settings → Variables and Secrets, add these **Secrets**:
      - `GITHUB_CLIENT_SECRET`: from step 2
-     - `SESSION_SECRET`: any long random string, e.g. `openssl rand -base64 48`
+     - `SESSION_SECRET` (optional): any long random string. Without it, sessions are signed with a key derived from `GITHUB_CLIENT_SECRET`.
      - `DATA_TOKEN`: the token from step 3
    - The route `cyborgshadow.com/admin*` comes from `wrangler.toml`. The domain must stay proxied (orange cloud), which it already is.
+   - The zone's "Security headers" response-header Transform Rule must skip `/admin` (its filter is `not starts_with(http.request.uri.path, "/admin")`). Otherwise it overwrites the Worker's CSP with the homepage's stricter one and the dashboard renders unstyled. The Worker sets its own security headers.
 5. Open https://cyborgshadow.com/admin and sign in.
 
 ## Data format

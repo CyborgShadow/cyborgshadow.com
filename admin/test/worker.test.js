@@ -77,6 +77,14 @@ test("the allowed user gets a session and can load the brain and data", async ()
   assert.equal(j.projects[0].project, "shidoku");
 });
 
+test("without SESSION_SECRET the key is derived from the client secret", async () => {
+  const e = { ...env, SESSION_SECRET: undefined };
+  const c = await makeSession(e, 4975019);
+  assert.equal((await worker.fetch(req("/admin/", "cs_admin=" + c), e)).status, 200);
+  assert.equal((await worker.fetch(req("/admin/", "cs_admin=" + c), { ...e, GITHUB_CLIENT_SECRET: "rotated" })).status, 401);
+  assert.equal((await worker.fetch(req("/admin/", "cs_admin=" + c), { ...e, GITHUB_CLIENT_SECRET: undefined })).status, 401);
+});
+
 test("forged, expired or wrong-user sessions are refused", async () => {
   const good = await makeSession(env, 4975019);
   const [body] = good.split(".");
