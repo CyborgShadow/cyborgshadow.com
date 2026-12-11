@@ -10,7 +10,7 @@
 @font-face{font-family:Nunito;font-weight:800;font-display:swap;src:url(fonts/nunito-latin-800-normal.woff2) format("woff2")}
 :root{--plum:#1c0f33;--plum2:#2c1a4d;--ink:#2a1442;--sun:#ffc93c;--cream:#fffaf2;--pink:#ff3d7f;--cyan:#22e6ff;--lime:#8ac926;--sky:#3ab0ff;--violet:#a855f7}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--sun);color:var(--ink);font:18px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
 h1,h2,h3,.btn,.brand{font-family:Fredoka,Nunito,sans-serif;font-weight:600;letter-spacing:-.01em}
