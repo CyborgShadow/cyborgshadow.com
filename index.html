@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CyborgShadow · cozy, colorful, ad-free games</title>
-<meta name="description" content="CyborgShadow makes cozy, colorful little games with no ads and no tracking. Play Shidoku, a shiba inu logic puzzle, free on the web.">
+<meta name="description" content="CyborgShadow makes cozy, colorful little games with no ads and no tracking. Play Shidoku: Shiba Puzzle, a shiba inu logic puzzle, free on the web.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests; require-trusted-types-for 'script'; trusted-types shiba-art">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#1c0f33">
 <meta property="og:title" content="CyborgShadow">
 <meta property="og:description" content="Cozy, colorful little games. No ads, no tracking, plenty of shibas.">
@@ -16,7 +18,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<svg id="defs" width="0" height="0" style="position:absolute" aria-hidden="true">
+<svg id="defs" class="defs" width="0" height="0" aria-hidden="true">
 <symbol id="paw" viewBox="0 0 100 100"><g fill="#2a1442"><ellipse cx="50" cy="66" rx="22" ry="18"/><ellipse cx="22" cy="42" rx="9" ry="12"/><ellipse cx="40" cy="26" rx="9" ry="12"/><ellipse cx="60" cy="26" rx="9" ry="12"/><ellipse cx="78" cy="42" rx="9" ry="12"/></g></symbol>
 <symbol id="gift" viewBox="0 0 100 100"><rect x="14" y="40" width="72" height="52" rx="8" fill="#ffc93c" stroke="#2a1442" stroke-width="5"/><rect x="8" y="28" width="84" height="18" rx="6" fill="#ff3d7f" stroke="#2a1442" stroke-width="5"/><path d="M50 28 V92" stroke="#2a1442" stroke-width="5"/><path d="M50 28 C38 6 18 14 30 26 M50 28 C62 6 82 14 70 26" fill="none" stroke="#2a1442" stroke-width="5" stroke-linecap="round"/><circle cx="50" cy="66" r="9" fill="#22e6ff" stroke="#2a1442" stroke-width="4"/></symbol>
 </svg>
@@ -29,10 +31,10 @@
 </nav>
 
 <header class="hero" id="top">
-  <svg class="floaty" style="left:4%;top:12%;width:34px;animation-delay:-2s" viewBox="0 0 100 100" aria-hidden="true"><use href="#paw" style="fill:#fff"/></svg>
-  <svg class="floaty" style="left:52%;top:86%;width:22px;animation-delay:-5s" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="#22e6ff"/></svg>
-  <svg class="floaty" style="right:6%;top:8%;width:30px" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 L61 38 L96 38 L68 59 L78 94 L50 73 L22 94 L32 59 L4 38 L39 38Z" fill="#ffc93c"/></svg>
-  <svg class="floaty" style="right:40%;top:6%;width:22px;animation-delay:-3s" viewBox="0 0 100 100" aria-hidden="true"><rect x="10" y="10" width="80" height="80" rx="18" fill="#ff3d7f"/></svg>
+  <svg class="floaty f1" viewBox="0 0 100 100" aria-hidden="true"><use href="#paw"/></svg>
+  <svg class="floaty f2" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="#22e6ff"/></svg>
+  <svg class="floaty f3" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 L61 38 L96 38 L68 59 L78 94 L50 73 L22 94 L32 59 L4 38 L39 38Z" fill="#ffc93c"/></svg>
+  <svg class="floaty f4" viewBox="0 0 100 100" aria-hidden="true"><rect x="10" y="10" width="80" height="80" rx="18" fill="#ff3d7f"/></svg>
   <div class="wrap">
     <div>
       <h1>Hi! I make <span class="c">cozy</span>, <span class="p">colorful</span> little <span class="s">games</span>.</h1>
@@ -60,7 +62,7 @@
       <article class="card game">
         <span class="sticker">Free on the web!</span>
         <div class="faces" id="faces" aria-hidden="true"></div>
-        <h3>Shidoku</h3>
+        <h3>Shidoku: Shiba Puzzle</h3>
         <p>A cozy logic puzzle with shibas. Put one shiba in every row, every column and every color patch, and never let two shibas touch, not even diagonally. Every board is freshly generated and can be solved by logic alone. No guessing, ever.</p>
         <ul class="tags"><li>Endless puzzles</li><li>Daily challenge</li><li>Lo-fi music</li><li>Works offline</li><li>5×5 to 9×9</li><li>Zero ads</li></ul>
         <ul class="status">
@@ -84,7 +86,7 @@
 <section class="play" id="play">
   <div class="wrap">
     <div>
-      <span class="kicker" style="background:var(--sun);color:var(--ink)">Mini puzzle</span>
+      <span class="kicker sun">Mini puzzle</span>
       <h2>A five-second shiba break</h2>
       <p>This little 5×5 board was just built for you by the same puzzle engine Shidoku uses. Nobody has ever seen this exact one before.</p>
       <ol class="rules">
@@ -126,7 +128,7 @@
 <footer>
   <div class="wrap">
     <div>
-      <div class="brand" style="color:#fff1e0"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#cyber"/></svg><span>Cyborg<b>Shadow</b></span></div>
+      <div class="brand"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#cyber"/></svg><span>Cyborg<b>Shadow</b></span></div>
       <small>© 2026 CyborgShadow. This site has no cookies and no trackers either.</small>
     </div>
     <div class="fl">

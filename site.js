@@ -3,7 +3,7 @@
 const $=id=>document.getElementById(id);
 
 // shiba parade on the game card
-$('faces').innerHTML=SH.map((s,k)=>`<svg viewBox="0 0 100 100" title="${s.n}"><title>${s.n}</title><use href="#sh${k+1}"/></svg>`).join('');
+$('faces').replaceChildren(...SH.map((s,k)=>svgUse('sh'+(k+1),'',s.n)));
 
 // mascot says things when poked
 const lines=['beep boop, arf!','no ads detected ✔','need a puzzle?','scanning for treats…','*happy robot wiggle*','one shiba per row!','01100001 01110010 01100110'];
@@ -20,7 +20,7 @@ function newPuzzle(){
 function draw(build){
   const n=P.n;
   if(build){
-    board.innerHTML='';board.style.setProperty('--n',n);
+    board.replaceChildren();board.style.setProperty('--n',n);
     for(let i=0;i<n*n;i++){
       const r=i/n|0,c=i%n,g=P.reg[i],b=document.createElement('button');
       const edge=(j,ok)=>ok&&P.reg[j]!==g?'3px':'0';
@@ -38,7 +38,7 @@ function draw(build){
   [...board.children].forEach((b,i)=>{
     const v=st[i],r=(i/n|0)+1,c=i%n+1;
     const want=v===2?`sh${P.col[P.reg[i]]+1}`:v===1?'paw':'';
-    if(b.dataset.k!==want){b.dataset.k=want;b.innerHTML=want?`<svg class="${v===2?'sh':'pw'}" viewBox="0 0 100 100"><use href="#${want}"/></svg>`:''}
+    if(b.dataset.k!==want){b.dataset.k=want;b.replaceChildren(...(want?[svgUse(want,v===2?'sh':'pw')]:[]))}
     b.classList.toggle('bad',bad.has(i));
     b.setAttribute('aria-label',`Row ${r}, column ${c}: ${v===2?SH[P.col[P.reg[i]]].n+' the shiba':v===1?'paw mark':'empty'}`);
   });

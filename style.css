@@ -55,6 +55,10 @@ nav .links a:hover{background:var(--plum2);color:var(--sun)}
 @keyframes glow{50%{fill:#7af3ff}}
 @keyframes scan{0%,100%{transform:translateX(0)}50%{transform:translateX(29px)}}
 @keyframes blink{50%{opacity:.2}}
+.defs{position:absolute}
+.f1{left:4%;top:12%;width:34px;animation-delay:-2s;opacity:.5}.f2{left:52%;top:86%;width:22px;animation-delay:-5s}.f3{right:6%;top:8%;width:30px}.f4{right:40%;top:6%;width:22px;animation-delay:-3s}
+.kicker.sun{background:var(--sun);color:var(--ink)}
+footer .brand{color:#fff1e0}
 .floaty{position:absolute;opacity:.9;animation:drift 9s ease-in-out infinite}
 @keyframes drift{50%{transform:translateY(-18px) rotate(14deg)}}
 .wave{position:absolute;left:0;right:0;bottom:-1px;height:70px;color:var(--sun)}

@@ -63,4 +63,15 @@ function cyberShiba(id){
 <path d="M72 74 l6 -2 M74 79 l6 0" stroke="#22e6ff" stroke-width="2" stroke-linecap="round" opacity=".9"/>
 </symbol>`;
 }
-document.getElementById('defs').insertAdjacentHTML('beforeend',SH.map((s,k)=>shiba(s,k+1)).join('')+cyberShiba('cyber'));
+/* The only HTML sink on the site. Its input is the fixed artwork above (no user, URL or
+   storage data reaches it), and it goes through a named Trusted Types policy so the CSP
+   "require-trusted-types-for 'script'" rule blocks every other way of injecting markup. */
+const artPolicy=window.trustedTypes?trustedTypes.createPolicy('shiba-art',{createHTML:s=>s}):{createHTML:s=>s};
+document.getElementById('defs').insertAdjacentHTML('beforeend',artPolicy.createHTML(SH.map((s,k)=>shiba(s,k+1)).join('')+cyberShiba('cyber')));
+/* Builds <svg viewBox="0 0 100 100"><use href="#id"/></svg> without touching HTML strings */
+const SVGNS='http://www.w3.org/2000/svg';
+function svgUse(id,cls,title){
+  const s=document.createElementNS(SVGNS,'svg');s.setAttribute('viewBox','0 0 100 100');if(cls)s.setAttribute('class',cls);
+  if(title){const t=document.createElementNS(SVGNS,'title');t.textContent=title;s.appendChild(t)}
+  const u=document.createElementNS(SVGNS,'use');u.setAttribute('href','#'+id);s.appendChild(u);return s;
+}
