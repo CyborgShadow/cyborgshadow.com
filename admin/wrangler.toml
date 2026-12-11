@@ -1,0 +1,28 @@
+# Cloudflare Worker that guards cyborgshadow.com/admin (see admin/README.md).
+name = "cyborgshadow-admin"
+main = "src/index.js"
+compatibility_date = "2025-09-01"
+
+# Only this path on the real domain. No *.workers.dev or preview URLs, so the
+# Worker is never reachable on a hostname the OAuth callback doesn't expect.
+routes = [{ pattern = "cyborgshadow.com/admin*", zone_name = "cyborgshadow.com" }]
+workers_dev = false
+preview_urls = false
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = true          # every asset request is checked for a session first
+not_found_handling = "none"
+
+[vars]
+ORIGIN = "https://cyborgshadow.com"
+ALLOWED_GITHUB_ID = "4975019"    # CyborgShadow's numeric GitHub id (logins can be renamed, ids can't)
+DATA_REPO = "CyborgShadow/brain-data"
+GITHUB_CLIENT_ID = "REPLACE_WITH_OAUTH_APP_CLIENT_ID"
+
+# Secrets, set once in the Cloudflare dashboard (Worker > Settings > Variables and Secrets)
+# or with `npx wrangler secret put NAME`:
+#   GITHUB_CLIENT_SECRET  the OAuth app's client secret
+#   SESSION_SECRET        32+ random bytes; rotate it to sign out everywhere
+#   DATA_TOKEN            fine-grained PAT, read-only Contents on CyborgShadow/brain-data
