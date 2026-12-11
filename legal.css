@@ -1,0 +1,12 @@
+@font-face{font-family:Fredoka;font-weight:600;font-display:swap;src:url(fonts/fredoka-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-weight:400;font-display:swap;src:url(fonts/nunito-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-weight:800;font-display:swap;src:url(fonts/nunito-latin-800-normal.woff2) format("woff2")}
+:root{color-scheme:light dark}
+body{margin:0;background:light-dark(#ffc93c,#1c0f33);color:light-dark(#2a1442,#fff1e0);font:18px/1.55 Nunito,system-ui,sans-serif}
+main{max-width:640px;margin:0 auto;padding:28px 20px 48px}
+.home{display:inline-flex;align-items:center;gap:8px;font:600 20px Fredoka,sans-serif;text-decoration:none;margin-bottom:16px}
+.home svg{width:36px;height:36px}
+.card{background:light-dark(#fff8e6,#2b1a4a);border:4px solid light-dark(#2a1442,#ffc93c);border-radius:24px;padding:24px 24px 12px;box-shadow:0 8px 0 light-dark(#2a1442,#ffc93c)}
+h1{margin:0 0 6px;font:600 1.9em/1.15 Fredoka,sans-serif}h2{font:600 1.15em Fredoka,sans-serif;margin:1.3em 0 .3em}
+p,li{margin:.45em 0}a{color:inherit;font-weight:800}
+.big{font-size:1.25em;font-weight:800}.small{opacity:.8;font-size:.85em}.paw{font-size:2.2em;margin:0}
