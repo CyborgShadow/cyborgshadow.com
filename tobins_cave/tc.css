@@ -1,0 +1,145 @@
+/* VOICE an old miner's camp at dusk: warm, plain-spoken, a little dusty
+   IDEA lantern light on painted rock, wooden signboards, gold lettering
+   COLOR deep cave brown, lantern gold, ember orange, crystal teal for small accents
+   TYPE Rye for the big gold titles, Lilita One for headings and buttons, Luckiest Guy for loud badges, Nunito for text (all self-hosted)
+   LAYOUT site bar, hero art with logo, trailer, three feature boards with clips, screenshots, the facts, footer */
+@font-face{font-family:Rye;font-display:swap;src:url(fonts/rye-latin.woff2) format("woff2")}
+@font-face{font-family:"Lilita One";font-display:swap;src:url(fonts/lilitaone-latin.woff2) format("woff2")}
+@font-face{font-family:"Luckiest Guy";font-display:swap;src:url(fonts/luckiestguy-latin.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-weight:400;font-display:swap;src:url(/fonts/nunito-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-weight:700;font-display:swap;src:url(/fonts/nunito-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-weight:800;font-display:swap;src:url(/fonts/nunito-latin-800-normal.woff2) format("woff2")}
+:root{--night:#120b07;--rock:#24170f;--rock2:#33221a;--wood:#5a3a22;--wood2:#7a5030;--plank:#3b2618;--gold:#ffc94a;--gold2:#ffe39a;--ember:#ff8a2a;--ember2:#e8571c;--teal:#57e0c8;--text:#f6e7cf;--dim:#cdb79a;--green:#5fc24a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px;background:var(--night)}
+body{margin:0;color:var(--text);font:18px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip;
+ background:linear-gradient(rgba(18,11,7,.86),rgba(18,11,7,.93)),url(img/rock.webp) center top/1100px auto repeat,var(--night)}
+a{color:var(--gold2)}
+img,video{display:block;max-width:100%;height:auto}
+h1,h2,h3{margin:0;font-weight:400}
+h2{font:400 clamp(30px,5vw,46px)/1.1 Rye,serif;color:var(--gold);text-shadow:0 3px 0 #4a2a0e,0 0 24px rgba(255,170,60,.25);margin-bottom:.4em}
+h3{font:400 26px/1.15 "Lilita One",sans-serif;color:var(--gold2);letter-spacing:.01em}
+p{margin:.55em 0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:99;background:var(--gold);color:#2a1606;padding:8px 14px;border-radius:10px}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+
+/* site bar */
+.bar{position:sticky;top:0;z-index:30;background:rgba(14,8,5,.9);backdrop-filter:blur(8px);border-bottom:2px solid #3a2414}
+.bar .wrap{display:flex;align-items:center;gap:14px;min-height:58px}
+.home{display:flex;align-items:center;gap:9px;text-decoration:none;color:#fff1e0;font:600 20px Fredoka,Nunito,sans-serif;margin-right:auto}
+.home img{width:32px;height:32px}
+.bar nav{display:flex;gap:2px;flex-wrap:wrap}
+.bar nav a{color:var(--dim);text-decoration:none;font-weight:800;font-size:16px;padding:7px 11px;border-radius:10px}
+.bar nav a:hover{color:var(--gold);background:#2a1a10}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:4px 26px 0;border-radius:14px;text-decoration:none;cursor:pointer;
+ font:400 22px/1 "Lilita One",sans-serif;letter-spacing:.02em;color:#fff8e8;text-shadow:0 2px 0 rgba(80,30,0,.6);
+ background:linear-gradient(#ffad4a,#f07a1e 55%,#d85a12);border:3px solid #6b2f0c;box-shadow:inset 0 2px 0 rgba(255,240,200,.55),0 5px 0 #4a1f06,0 10px 18px rgba(0,0,0,.45);transition:transform .12s,box-shadow .12s,filter .12s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.06);box-shadow:inset 0 2px 0 rgba(255,240,200,.55),0 7px 0 #4a1f06,0 14px 22px rgba(0,0,0,.5)}
+.btn:active{transform:translateY(3px);box-shadow:inset 0 2px 0 rgba(255,240,200,.4),0 2px 0 #4a1f06}
+.btn.green{background:linear-gradient(#8ee06a,#4fae36 55%,#3a8f28);border-color:#1f4f13;box-shadow:inset 0 2px 0 rgba(230,255,200,.55),0 5px 0 #173d0e,0 10px 18px rgba(0,0,0,.45);text-shadow:0 2px 0 rgba(10,50,0,.6)}
+.btn.wood{background:linear-gradient(#8a5a34,#6a4224 60%,#583520);border-color:#2e1a0c;box-shadow:inset 0 2px 0 rgba(255,220,170,.3),0 5px 0 #24130a,0 10px 18px rgba(0,0,0,.45)}
+.btn svg{width:24px;height:24px;flex:none}
+
+/* hero */
+.hero{position:relative;min-height:min(78vh,760px);display:grid;align-items:end;overflow:hidden;isolation:isolate;padding:0 0 46px}
+.hero .art{position:absolute;inset:0;z-index:-2;background:url(img/hero.webp) 58% 30%/cover no-repeat}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 38%,transparent 0,rgba(18,11,7,.15) 45%,rgba(18,11,7,.75) 100%),linear-gradient(transparent 35%,rgba(18,11,7,.7) 70%,var(--night) 100%)}
+.hero .wrap{width:100%;display:grid;justify-items:center;text-align:center}
+.hero h1{width:min(640px,88vw)}
+.hero h1 img{width:100%;height:auto;filter:drop-shadow(0 10px 24px rgba(0,0,0,.7))}
+.hero .lede{max-width:40em;font-size:clamp(18px,2.4vw,21px);font-weight:700;color:#fff4e2;text-shadow:0 2px 8px rgba(0,0,0,.85);margin:8px auto 4px}
+.badge{display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 14px;margin:16px 0 22px;padding:9px 20px 7px;border-radius:999px;background:rgba(20,12,7,.82);border:2px solid #8a5a2a;font:400 19px/1.2 "Luckiest Guy",sans-serif;letter-spacing:.04em;color:var(--gold)}
+.badge span+span:before{content:"·";margin-right:14px;color:#8a5a2a}
+.ctas{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.by{margin-top:18px;font-weight:800;color:var(--dim);font-size:15px;letter-spacing:.04em}
+
+/* boards: wooden signboard panels */
+.board{position:relative;background:linear-gradient(rgba(255,220,160,.05),rgba(0,0,0,.12)),linear-gradient(90deg,#3d2717,#4a301c 50%,#3d2717);border:3px solid #1c0f07;border-radius:18px;
+ box-shadow:inset 0 0 0 3px #7a5030,inset 0 0 0 6px #2a1a0e,inset 0 2px 24px rgba(0,0,0,.45),0 12px 26px rgba(0,0,0,.5);padding:26px}
+.board:before,.board:after{content:"";position:absolute;top:12px;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#e8c88a,#7a5a30 60%,#3a2510);box-shadow:0 1px 0 rgba(0,0,0,.6)}
+.board:before{left:12px}.board:after{right:12px}
+
+section{padding:64px 0}
+.kicker{display:inline-block;font:400 15px/1 "Luckiest Guy",sans-serif;letter-spacing:.12em;color:var(--ember);margin-bottom:10px}
+.center{text-align:center}
+.center p{margin-left:auto;margin-right:auto}
+
+/* trailer */
+.trailer .frame{margin:26px auto 0;max-width:980px;padding:12px;border-radius:20px}
+.trailer video{width:100%;aspect-ratio:16/9;border-radius:10px;background:#000}
+
+/* story */
+.story .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:40px;align-items:center}
+.story p{font-size:19px;color:var(--text)}
+.story figure{margin:0}
+.shot{border-radius:12px;overflow:hidden;border:3px solid #1c0f07;box-shadow:0 0 0 3px #7a5030,0 14px 28px rgba(0,0,0,.55)}
+figcaption{margin-top:10px;font-size:15px;font-weight:700;color:var(--dim)}
+
+/* features with clips */
+.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:34px}
+.feat{display:flex;flex-direction:column;padding:16px 16px 22px}
+.feat .clip{position:relative;border-radius:10px;overflow:hidden;border:3px solid #1c0f07;margin-bottom:16px;aspect-ratio:16/9;background:#000}
+.feat video{width:100%;height:100%;object-fit:cover}
+.feat h3{margin:0 6px 4px}
+.feat p{margin:.3em 6px;color:var(--text);font-size:17px}
+.feat ul{margin:.4em 6px 0;padding-left:1.1em;font-size:17px}
+.feat li{margin:.2em 0}
+.feat li::marker{color:var(--gold)}
+
+/* layers strip */
+.layers{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;list-style:none;padding:0;margin:26px 0 0}
+.layers li{font:400 19px/1 "Lilita One",sans-serif;padding:12px 18px 10px;border-radius:12px;border:2px solid rgba(0,0,0,.6);color:#fff6e6;text-shadow:0 2px 0 rgba(0,0,0,.5);box-shadow:inset 0 2px 0 rgba(255,255,255,.18),0 4px 0 rgba(0,0,0,.5)}
+.layers li:nth-child(1){background:linear-gradient(#7a6a5a,#56483c)}
+.layers li:nth-child(2){background:linear-gradient(#a0522d,#6e3418)}
+.layers li:nth-child(3){background:linear-gradient(#3f6f86,#24485a)}
+.layers li:nth-child(4){background:linear-gradient(#e0681e,#9a3510)}
+.layers li:nth-child(5){background:linear-gradient(#3b3550,#221e30)}
+
+/* gallery */
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.gallery figure{margin:0}
+.gallery a{display:block;transition:transform .15s}
+.gallery a:hover{transform:translateY(-3px)}
+.gallery img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.gallery .wide{grid-column:span 2}
+dialog.lb{padding:46px 0 0;border:0;background:transparent;max-width:min(96vw,1600px);width:100%}
+dialog.lb::backdrop{background:rgba(8,5,3,.92)}
+dialog.lb img{width:100%;height:auto;border-radius:10px;border:3px solid #7a5030}
+dialog.lb p{text-align:center;color:var(--text);font-weight:700;margin:12px 0 0}
+dialog.lb button{position:absolute;top:0;right:0;font:400 18px "Lilita One",sans-serif;color:#fff;background:#3b2618;border:2px solid #7a5030;border-radius:10px;padding:6px 14px 4px;cursor:pointer}
+
+/* facts + final cta */
+.facts{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
+.facts dl{display:grid;grid-template-columns:auto 1fr;gap:10px 22px;margin:0;font-size:18px}
+.facts dt{font:400 18px/1.5 "Lilita One",sans-serif;color:var(--gold);letter-spacing:.02em}
+.facts dd{margin:0;font-weight:700}
+.capsule{justify-self:center;text-align:center}
+.capsule img{width:100%;max-width:440px;border-radius:12px;border:3px solid #1c0f07;box-shadow:0 0 0 3px #7a5030,0 14px 28px rgba(0,0,0,.55);margin:0 auto 22px}
+
+footer{background:#0b0604;border-top:2px solid #3a2414;color:var(--dim);padding:34px 0 42px;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;justify-content:space-between;align-items:center}
+footer nav{display:flex;flex-wrap:wrap;gap:18px}
+footer a{color:var(--text);font-weight:800}
+
+@media (max-width:900px){
+ .feats{grid-template-columns:1fr;max-width:620px;margin-left:auto;margin-right:auto}
+ .story .wrap,.facts{grid-template-columns:1fr}
+ .gallery{grid-template-columns:1fr 1fr}.gallery .wide{grid-column:1/-1}
+}
+@media (max-width:560px){
+ .hero{min-height:auto;padding-top:130px}
+ .hero .art{background-image:url(img/hero-sm.webp);background-position:60% 0;background-size:auto 300px;bottom:auto;height:300px}
+ .gallery{grid-template-columns:1fr}
+ .bar nav a{padding:6px 7px;font-size:15px}.home{font-size:17px}
+ .facts dl{grid-template-columns:1fr;gap:2px}.facts dd{margin-bottom:10px}
+ section{padding:48px 0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+.feats.two{grid-template-columns:repeat(2,1fr);max-width:900px;margin-left:auto;margin-right:auto}
+.feats.two h3{text-align:center}
+@media (max-width:900px){.feats.two{grid-template-columns:1fr}}
+.feat ul{text-align:left}
+@media (max-width:640px){.bar nav .opt{display:none}.badge{flex-direction:column;gap:2px;border-radius:18px}.badge span+span:before{content:none}}
