@@ -49,6 +49,17 @@ async function login(code = "good") {
   return worker.fetch(req(`/admin/callback?code=${code}&state=${state}`, `cs_admin_oauth=${state}`), env);
 }
 
+test("login explains a missing client secret", async () => {
+  const r = await worker.fetch(req("/admin/login"), { ...env, GITHUB_CLIENT_SECRET: undefined });
+  assert.equal(r.status, 401);
+  assert.match(await r.text(), /GITHUB_CLIENT_SECRET is missing/);
+});
+
+test("callback shows GitHub's error code", async () => {
+  const r = await login("bad");
+  assert.match(await r.text(), /\(bad\)/);
+});
+
 test("callback rejects a mismatched state", async () => {
   const r = await worker.fetch(req("/admin/callback?code=good&state=abc", "cs_admin_oauth=xyz"), env);
   assert.equal(r.status, 401);

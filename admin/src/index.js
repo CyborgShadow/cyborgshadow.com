@@ -125,6 +125,8 @@ function redirect(location, cookies = []) {
 }
 
 async function startLogin(env) {
+  const missing = ["GITHUB_CLIENT_ID", "GITHUB_CLIENT_SECRET"].filter((k) => !env[k] || String(env[k]).startsWith("REPLACE_"));
+  if (missing.length) return loginPage(`Setup isn't finished: the Worker secret ${missing.join(" and ")} is missing in Cloudflare.`);
   const state = b64url(crypto.getRandomValues(new Uint8Array(24)));
   const url = new URL("https://github.com/login/oauth/authorize");
   url.searchParams.set("client_id", env.GITHUB_CLIENT_ID);
@@ -152,8 +154,13 @@ async function finishLogin(env, request, url) {
       redirect_uri: `${env.ORIGIN}/admin/callback`,
     }),
   });
-  const token = tokenRes.ok ? (await tokenRes.json()).access_token : null;
-  if (!token) return loginPage("GitHub didn't confirm the sign-in. Try again.");
+  const tokenJson = tokenRes.ok ? await tokenRes.json().catch(() => ({})) : {};
+  const token = tokenJson.access_token;
+  if (!token) {
+    // GitHub's error codes (e.g. incorrect_client_credentials, bad_verification_code) carry no secrets
+    const why = String(tokenJson.error || `HTTP ${tokenRes.status}`).replace(/[^a-z0-9_ ]/gi, "");
+    return loginPage(`GitHub didn't confirm the sign-in (${why}). Try again.`);
+  }
 
   const userRes = await fetch("https://api.github.com/user", {
     headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json", "User-Agent": "cyborgshadow-admin" },
