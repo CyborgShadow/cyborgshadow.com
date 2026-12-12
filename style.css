@@ -78,7 +78,7 @@ section{padding:70px 0}
 .game:last-child:nth-child(3n+1){grid-column:3/5}
 .game:nth-last-child(2):nth-child(3n+1){grid-column:2/4}
 .g-pawprint{--g:#6fd6ff;--g2:#d4f3ff}.g-snack{--g:#7ed9bf;--g2:#d7f5ec}.g-bunny{--g:#8ee3a2;--g2:#dbf7e2}
-.g-mochi{--g:#ffc93c;--g2:#ffeeb8}.g-otter{--g:#c9a7ff;--g2:#ece0ff}.g-capy{--g:#ffa26b;--g2:#ffe0cc}
+.g-mochi{--g:#ffc93c;--g2:#ffeeb8}.g-otter{--g:#c9a7ff;--g2:#ece0ff}.g-capy{--g:#ffa26b;--g2:#ffe0cc}.g-ninja{--g:#a08cff;--g2:#e6e0ff}
 .stage{position:relative;margin:0 -22px 18px;height:190px;display:grid;place-items:center;border-bottom:4px solid var(--ink);
  background:radial-gradient(circle at 20% 25%,var(--g2) 0 9px,transparent 10px),radial-gradient(circle at 82% 70%,var(--g2) 0 13px,transparent 14px),radial-gradient(circle at 70% 18%,rgba(255,255,255,.6) 0 5px,transparent 6px),var(--g)}
 .stage .hero-art{width:150px;height:150px;animation:bob 3.4s ease-in-out infinite;filter:drop-shadow(0 8px 0 rgba(42,20,66,.22))}
@@ -105,7 +105,7 @@ section{padding:70px 0}
 .cast a{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;border:3px solid var(--ink);box-shadow:0 4px 0 #000;transition:transform .15s}
 .cast a:hover{transform:translateY(-5px) rotate(-8deg)}
 .cast svg{width:48px;height:48px}
-.c-shidoku{background:#ff7aa8}.c-pawprint{background:#6fd6ff}.c-snack{background:#7ed9bf}.c-bunny{background:#8ee3a2}.c-mochi{background:#ffc93c}.c-otter{background:#c9a7ff}.c-capy{background:#ffa26b}
+.c-shidoku{background:#ff7aa8}.c-pawprint{background:#6fd6ff}.c-snack{background:#7ed9bf}.c-bunny{background:#8ee3a2}.c-mochi{background:#ffc93c}.c-otter{background:#c9a7ff}.c-capy{background:#ffa26b}.c-ninja{background:#a08cff}
 
 /* mini puzzle */
 .play{background:var(--plum);color:#fff1e0;position:relative}
